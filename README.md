@@ -32,7 +32,7 @@ JSON que se envía:
 
 ## Usar la app
 
-1. Instalá el APK en el teléfono (ver [Compilar](#compilar)). Android pide permitir instalar apps de orígenes desconocidos.
+1. Instalá el APK en el teléfono (guía completa con adb por cable: [docs/INSTALACION.md](docs/INSTALACION.md)). Android pide permitir instalar apps de orígenes desconocidos.
 2. Abrí **Ventilado** y aceptá el permiso de cámara.
 3. Completá **ID de dispositivo** y **URL del endpoint** (por ejemplo `http://192.168.1.162:3000`).
 4. Apuntá la cámara a un código. Abajo aparece el resultado del envío: `Enviado: ... (HTTP 200)` o el error.
