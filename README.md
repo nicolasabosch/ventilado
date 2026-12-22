@@ -2,6 +2,8 @@
 
 App Android que lee códigos de barras y QR con la cámara y envía cada lectura por `POST` a un endpoint configurable.
 
+Para retomar el proyecto y levantar todo desde cero (persona o IA): [AGENTS.md](AGENTS.md).
+
 ## Cómo funciona
 
 - La cámara queda abierta y lee cualquier QR o código de barras (EAN, UPC, Code 128, Code 39, DataMatrix, PDF417, Aztec, etc.).
@@ -52,18 +54,19 @@ JSON que se envía:
 2. Al arrancar imprime las URLs de tu PC:
 
    ```
+   Tabla de lecturas: http://localhost:3000
    Servidor de prueba listo. URL para poner en la app:
      http://192.168.1.162:3000
    ```
 
    Si hay más de una, usá la que corresponde a tu Wi‑Fi (normalmente `192.168.x.x`). Las de adaptadores virtuales (WSL, Hyper-V, VPN) no sirven.
 3. Poné esa URL en el campo **URL del endpoint** de la app.
-4. Escaneá un código. En la consola de la PC aparece el JSON recibido.
+4. Abrí `http://localhost:3000` en la PC y escaneá un código. La lectura aparece en la tabla en 1 segundo, y el JSON en la consola. Las lecturas se guardan en memoria: se borran al reiniciar el servidor.
 
 Requisitos:
 
 - El teléfono y la PC deben estar en la **misma red Wi‑Fi**.
-- La primera vez, Windows pregunta si permite a Node.js usar la red. Aceptá para **redes privadas**; si no, el teléfono no llega a la PC.
+- La primera vez, Windows pregunta si permite a Node.js usar la red. Aceptá para el tipo de red que tenga tu Wi‑Fi (**privada** o **pública**); si no, el teléfono no llega a la PC.
 - La app admite `http://` además de `https://`, así que sirve con el servidor de prueba sin certificado.
 
 ## Compilar
