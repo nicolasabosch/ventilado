@@ -12,6 +12,7 @@ Dos piezas que se hablan por HTTP:
 | Archivo | Contenido |
 |---|---|
 | `lib/main.dart` | Toda la app: una pantalla, configuración persistida, escáner y envío |
+| `android/app/src/main/kotlin/com/iflow/ventilado/MainActivity.kt` | Bip al leer un código (`ToneGenerator`, volumen de multimedia) |
 | `server/server.js` | Servidor y página de la tabla |
 | `android/app/src/main/AndroidManifest.xml` | Nombre, permisos y `usesCleartextTraffic` (permite `http://`) |
 | `assets/icon/ventilador.png` | Ícono fuente. Si cambia: `dart run flutter_launcher_icons` |
@@ -86,7 +87,8 @@ En la app, aceptar el permiso de cámara y poner como URL la que imprimió el se
 
 ## Comportamiento a tener en cuenta
 
-- El mismo código leído de nuevo dentro de 2 segundos se ignora.
+- Solo se leen los códigos que están enteros dentro del recuadro central (`_windowSize` en `lib/main.dart`). Si entran varios, se envía uno solo.
+- Después de cada lectura se ignora cualquier código durante 1 segundo, y el mismo código durante 2.
 - Si un envío falla, la lectura **se pierde**: no hay reintentos ni cola sin conexión.
 - El servidor guarda las lecturas **en memoria**: se borran al reiniciarlo. No tiene autenticación; es solo para pruebas en red local.
 - El APK de release se firma con la clave de debug de cada PC. Uno compilado en otra PC no actualiza al instalado: hay que desinstalar antes (`& $adb uninstall com.iflow.ventilado`), y se pierden el ID y la URL guardados.
@@ -94,6 +96,6 @@ En la app, aceptar el permiso de cámara y poner como URL la que imprimió el se
 
 ## Estado y pendientes
 
-Probado en un teléfono real: instalación, cámara y envío de un EAN‑13 al servidor. Sin probar: lectura de un QR y que el ID y la URL sigan guardados al reabrir la app.
+Probado en un teléfono real: instalación, cámara, envío de un EAN‑13 al servidor, recuadro de lectura, bip, y que el ID y la URL sigan guardados al actualizar y reabrir la app. Sin probar: lectura de un QR.
 
 Pendiente de decidir: la tabla consulta `/scans` cada 1 segundo. La idea es pasar el servidor a **.NET 10** con actualización en vivo: Server-Sent Events si la pantalla solo muestra lecturas, SignalR si también tiene que mandar algo a los teléfonos. No está empezado; **confirmar con el dueño del proyecto antes de implementarlo**. Si se mantiene el mismo JSON por `POST`, la app no necesita cambios.

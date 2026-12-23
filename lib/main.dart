@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
@@ -32,6 +33,8 @@ class ScannerPage extends StatefulWidget {
 }
 
 class _ScannerPageState extends State<ScannerPage> {
+  static const _windowSize = Size(320, 80); // recuadro de lectura
+  static const _beep = MethodChannel('ventilado/beep'); // MainActivity.kt
   final _deviceId = TextEditingController(text: 'ring-001');
   final _url = TextEditingController();
   SharedPreferences? _prefs;
@@ -62,10 +65,12 @@ class _ScannerPageState extends State<ScannerPage> {
       final data = b.rawValue;
       if (data == null) continue;
       final now = DateTime.now();
-      if (data == _lastData && now.difference(_lastTime) < const Duration(seconds: 2)) continue;
+      // Pausa entre lecturas: 1 s para cualquier código, 2 s para el mismo.
+      if (now.difference(_lastTime) < Duration(seconds: data == _lastData ? 2 : 1)) continue;
       _lastData = data;
       _lastTime = now;
-      await _send(data, b.format.name);
+      _beep.invokeMethod('beep');
+      return _send(data, b.format.name);
     }
   }
 
@@ -116,7 +121,25 @@ class _ScannerPageState extends State<ScannerPage> {
               ],
             ),
           ),
-          Expanded(child: MobileScanner(onDetect: _onDetect)),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, constraints) => MobileScanner(
+                onDetect: _onDetect,
+                scanWindow: Rect.fromCenter(
+                  center: constraints.biggest.center(Offset.zero),
+                  width: _windowSize.width,
+                  height: _windowSize.height,
+                ),
+                overlayBuilder: (context, constraints) => Center(
+                  child: Container(
+                    width: _windowSize.width,
+                    height: _windowSize.height,
+                    decoration: BoxDecoration(border: Border.all(color: Colors.white, width: 3)),
+                  ),
+                ),
+              ),
+            ),
+          ),
           Padding(padding: const EdgeInsets.all(12), child: Text(_status)),
         ],
       ),

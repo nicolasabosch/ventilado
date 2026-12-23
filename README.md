@@ -7,7 +7,9 @@ Para retomar el proyecto y levantar todo desde cero (persona o IA): [AGENTS.md](
 ## Cómo funciona
 
 - La cámara queda abierta y lee cualquier QR o código de barras (EAN, UPC, Code 128, Code 39, DataMatrix, PDF417, Aztec, etc.).
-- Por cada lectura envía un `POST` con `Content-Type: application/json`. Si el mismo código se lee de nuevo dentro de 2 segundos, se ignora.
+- Solo lee los códigos que están enteros dentro del recuadro blanco del centro, aunque la cámara muestre más.
+- Al leer un código suena un bip, con el volumen de multimedia del teléfono. Indica que lo leyó, no que el envío haya llegado.
+- Por cada lectura envía un `POST` con `Content-Type: application/json`. Entre una lectura y otra espera 1 segundo, o 2 si es el mismo código.
 - El ID de dispositivo (por defecto `ring-001`) y la URL del endpoint se guardan en el teléfono y siguen ahí al cerrar y reabrir la app.
 
 JSON que se envía:
