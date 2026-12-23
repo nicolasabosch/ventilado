@@ -13,7 +13,8 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ventilado/beep").setMethodCallHandler { _, result ->
-            result.success(tone.startTone(ToneGenerator.TONE_PROP_BEEP, 150))
+            // Tono continuo: TONE_PROP_BEEP se corta solo a los 35 ms.
+            result.success(tone.startTone(ToneGenerator.TONE_DTMF_1, 1000))
         }
     }
 }
